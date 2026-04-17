@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Infográfico Café Loop</title>
+  <style>
+    body {
+      background-color: #3E2723;
+      font-family: Arial, sans-serif;
+      color: #F5DEB3;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #FFE4B5;
+    }
+    .row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .value {
+      font-size: 18px;
+      font-weight: bold;
+      color: #FFF;
+    }
+    .graph-container {
+      margin: 30px auto;
+      width: 150px;
+      height: 150px;
+      position: relative;
+    }
+    svg {
+      transform: rotate(-90deg);
+    }
+    .label {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #FFD700;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #FFD700;
+    }
+    .icon {
+      font-size: 40px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Proporção Ideal de Café</h1>
+  <h2>10g de Café para 100ml de Água (1:10)</h2>
+
+  <div class="row">
+    <span class="icon">☕</span>
+    <span class="value">10g</span>
+    <span class="icon">💧</span>
+    <span class="value">100ml</span>
+  </div>
+
+  <div class="graph-container">
+    <svg width="150" height="150">
+      <circle cx="75" cy="75" r="65" stroke="#3E2723" stroke-width="15" fill="none"/>
+      <circle id="progressCircle" cx="75" cy="75" r="65"
+              stroke="#D2691E" stroke-width="15" fill="none"
+              stroke-dasharray="408" stroke-dashoffset="408"
+              stroke-linecap="round"/>
+    </svg>
+    <div class="label">Intensidade: Super Forte</div>
+  </div>
+
+  <div class="footer">
+    Ideal para Cold Brew Concentrado ou Espresso Diluído
+  </div>
+
+  <script>
+    const circle = document.getElementById('progressCircle');
+    const totalLength = 408; // comprimento da circunferência
+    let offset = totalLength;
+    let direction = -2; // velocidade e direção
+
+    function animate() {
+      offset += direction;
+      if (offset <= 0 || offset >= totalLength) {
+        direction *= 1; // inverte a direção para loop
+      }
+      circle.setAttribute('stroke-dashoffset', offset);
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
