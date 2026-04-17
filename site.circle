@@ -86,7 +86,7 @@
     const circle = document.getElementById('progressCircle');
     const totalLength = 408; // comprimento da circunferência
     let offset = totalLength;
-    let direction = -2; // velocidade e direção
+    let direction = 1; // velocidade e direção
 
     function animate() {
       offset += direction;
